@@ -1,0 +1,10 @@
+---
+name: Slurm Onboarding
+category: Interactive Apps
+subcategory: Training
+role: batch_connect
+description: |
+  A hands-on, slide-style tutorial for new cluster users: SSH keys, modules,
+  sbatch, srun, job arrays, features/GPUs, monitoring and job efficiency.
+  Runs as a small job on a compute node, with a practice terminal so every
+  example can be tried for real.
