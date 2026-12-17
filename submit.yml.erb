@@ -1,0 +1,22 @@
+<%-
+  # No account / accounting_id is set anywhere: Slurm uses the user's default.
+  part  = auto_queues.to_s.strip
+  hrs   = hours.to_i   > 0 ? hours.to_i   : 1
+  ncpu  = cores.to_i   > 0 ? cores.to_i   : 1
+  mem   = memory_gb.to_i > 0 ? memory_gb.to_i : 2
+-%>
+---
+batch_connect:
+  template: "basic"
+  conn_params:
+    - token
+script:
+  wall_time: <%= hrs * 3600 %>
+  job_name: "ood-slurm-onboarding"
+<%- unless part.empty? -%>
+  queue_name: "<%= part %>"
+<%- end -%>
+  native:
+    - "--ntasks=1"
+    - "--cpus-per-task=<%= ncpu %>"
+    - "--mem=<%= mem %>G"
