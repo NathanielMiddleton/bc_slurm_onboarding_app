@@ -1,0 +1,9 @@
+<form action="/rnode/<%= host %>/<%= port %>/login" method="get" target="_blank" style="display:inline">
+  <input type="hidden" name="token" value="<%= token %>">
+  <button class="btn btn-primary" type="submit">
+    <i class="fa fa-graduation-cap"></i> Open Slurm Tutorial
+  </button>
+</form>
+<a class="btn btn-outline-secondary" href="/pun/sys/shell/ssh/<%= host %>" target="_blank" rel="noopener" style="margin-left:6px">
+  <i class="fa fa-terminal"></i> Shell on <%= host.split('.').first %>
+</a>
