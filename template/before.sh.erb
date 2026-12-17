@@ -1,0 +1,6 @@
+# Runs before script.sh. Exported values listed in submit.yml.erb
+# (conn_params) are passed to view.html.erb.
+
+port=$(find_port "${host}")
+token=$(create_passwd 32)
+export port token

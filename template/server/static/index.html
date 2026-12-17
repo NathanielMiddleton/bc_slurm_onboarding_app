@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="onboard-token" content="__ONBOARD_TOKEN__">
+<title>Slurm Onboarding</title>
+<link rel="icon" href="static/icon.png">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="toggleNav" title="Lessons (L)" aria-label="Toggle lessons">&#9776;</button>
+  <img src="static/icon.png" alt="" class="logo">
+  <div class="brand">
+    <div class="brand-title">Slurm Onboarding</div>
+    <div class="brand-sub" id="siteName">&nbsp;</div>
+  </div>
+  <div class="session-chip" id="sessionChip" title="You are running inside this Slurm job right now"></div>
+  <div class="spacer"></div>
+  <button class="btn" id="toggleTerm" title="Practice terminal (T)">&gt;_ Practice terminal</button>
+  <a class="btn" id="fullShell" target="_blank" rel="noopener" hidden>Open full terminal &#8599;</a>
+  <button class="icon-btn" id="toggleTheme" title="Light / dark" aria-label="Toggle theme">&#9680;</button>
+  <button class="icon-btn" id="toggleFull" title="Present full screen (F)" aria-label="Full screen">&#x26F6;</button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Lessons">
+    <div class="progress-summary" id="progressSummary"></div>
+    <ol class="lesson-list" id="lessonList"></ol>
+    <div class="sidebar-foot" id="sidebarFoot"></div>
+  </nav>
+
+  <main class="stage" id="stage">
+    <div class="slide-meta">
+      <span id="lessonTitle"></span>
+      <span class="slide-count" id="slideCount"></span>
+    </div>
+    <article class="slide" id="slide" tabindex="-1"></article>
+    <div class="controls">
+      <button class="btn" id="prev">&larr; Back</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn btn-primary" id="next">Next &rarr;</button>
+    </div>
+  </main>
+</div>
+
+<section class="terminal" id="terminal" hidden aria-label="Practice terminal">
+  <div class="term-resize" id="termResize" title="Drag to resize"></div>
+  <div class="term-bar">
+    <span class="term-title">Practice terminal</span>
+    <span class="term-cwd" id="termCwd"></span>
+    <span class="spacer"></span>
+    <span class="term-hint">No TTY &middot; one command at a time &middot; &uarr;/&darr; history</span>
+    <button class="icon-btn small" id="termClear" title="Clear">&#10227;</button>
+    <button class="icon-btn small" id="termClose" title="Close">&times;</button>
+  </div>
+  <div class="term-out" id="termOut"></div>
+  <form class="term-in" id="termForm">
+    <span class="term-prompt" id="termPrompt">$</span>
+    <input id="termInput" autocomplete="off" spellcheck="false" placeholder="type a command, e.g. squeue --me">
+  </form>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Starts the onboarding web server inside the user's Slurm job.
+
+APP_TEMPLATE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Upgrade-safe site customisation (optional). Anything here overrides the
+# shipped lessons/config with the same name.
+SITE_DIR="${ONBOARD_SITE_DIR:-/etc/ood/config/apps/slurm_onboarding}"
+
+# --- Python ---------------------------------------------------------------
+# The server needs only python3 (3.6+) from the standard library.
+# If python3 is not on the default PATH of compute nodes, load it here, e.g.:
+#   module load python
+PYTHON="$(command -v python3 || true)"
+if [[ -z "${PYTHON}" ]]; then
+  echo "ERROR: python3 not found on $(hostname). Edit template/script.sh.erb to load it." >&2
+  exit 1
+fi
+
+export ONBOARD_TOKEN="${token}"
+export ONBOARD_CLUSTER="${SLURM_CLUSTER_NAME:-}"
+
+ARGS=(--port "${port}"
+      --lessons "${APP_TEMPLATE_DIR}/lessons"
+      --conf    "${APP_TEMPLATE_DIR}/lessons/lessons.conf"
+      --workdir "~/slurm-onboarding")
+[[ -d "${SITE_DIR}/lessons"      ]] && ARGS+=(--lessons "${SITE_DIR}/lessons")
+[[ -f "${SITE_DIR}/lessons.conf" ]] && ARGS+=(--conf    "${SITE_DIR}/lessons.conf")
+
+echo "Starting Slurm onboarding on $(hostname):${port} with ${PYTHON}"
+exec "${PYTHON}" -u "${APP_TEMPLATE_DIR}/server/onboard.py" "${ARGS[@]}"

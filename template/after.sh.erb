@@ -1,0 +1,9 @@
+# Wait until the server is listening before OOD shows the Connect button.
+echo "Waiting for the onboarding server to open port ${port}..."
+if wait_until_port_used "${host}:${port}" 120; then
+  echo "Server is up."
+else
+  echo "Timed out waiting for the server to open port ${port}!" >&2
+  clean_up 1
+fi
+sleep 2
