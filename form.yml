@@ -1,0 +1,45 @@
+---
+# Works on every cluster defined in /etc/ood/config/clusters.d.
+# Requires OOD 3.1+ (cluster "*" and auto_queues).
+cluster: "*"
+
+# Deliberately NO account field: the job uses the user's default Slurm account.
+
+form:
+  - auto_queues
+  - hours
+  - cores
+  - memory_gb
+  - bc_email_on_started
+
+attributes:
+  auto_queues:
+    label: "Partition"
+    help: "Pick the partition to run the tutorial in. A short or interactive partition is ideal."
+
+  hours:
+    label: "Session length (hours)"
+    widget: number_field
+    value: 1
+    min: 1
+    max: 4
+    step: 1
+    required: true
+    help: "The tutorial takes about 90 minutes end to end. You can stop any time."
+
+  cores:
+    label: "CPU cores"
+    widget: number_field
+    value: 1
+    min: 1
+    max: 4
+    step: 1
+    help: "One is plenty for the tutorial itself; example jobs are submitted separately."
+
+  memory_gb:
+    label: "Memory (GB)"
+    widget: number_field
+    value: 2
+    min: 1
+    max: 8
+    step: 1
